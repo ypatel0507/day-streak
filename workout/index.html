@@ -137,7 +137,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
     <input type="date" id="start">
     <label for="stime">Workout start time</label>
     <input type="time" id="stime">
-    <p class="note">Days repeat every week: Day 1 Upper A · Day 2 Lower A · Day 3 Cardio + Core · Day 4 Upper B · Day 5 Lower B · Day 6 Cardio + Core · Day 7 Active Recovery. Clock times and durations are estimates (about 40 s per set plus your rest times); cardio is counted at the top of its range.</p>
+    <p class="note">Phase 2 (from 9 Dec 2026), repeating every week: Mon Chest + Back · Tue Legs · Wed Shoulders + Arms · Thu Chest + Back · Fri Abs + Mobility · Sat Cardio + Core · Sun Active Recovery. Clock times and durations are estimates (about 40 s per set plus your rest times); cardio is counted at the top of its range.</p>
   </details>
   <details>
     <summary>Backup &amp; restore</summary>
@@ -156,6 +156,7 @@ const W=[['Treadmill walking','4–5 min',300],['Arm circles forward','30 sec',3
 const NEW='2026-12-06';
 const X=(id,n,s,r,rest,o={})=>({id,n,s,r,rest,w:o.w||40,kg:o.kg!==false,tr:60,note:o.note,from:o.from});
 const C=(id,n,r,mins)=>({id,n,s:1,r,rest:0,w:mins*60,kg:false,tr:0});
+const W2=[['Treadmill incline walking','4–5 min',300],['Arm circles forward','30 sec',30],['Arm circles backward','30 sec',30],['Squats','30 sec',30],['Star toe touches','30 sec',30],['Jumping jacks','30 sec',30],['Bodyweight push-ups','30 sec',30]].map((a,i)=>({id:'w2_'+i,n:a[0],r:a[1],s:1,w:a[2],rest:0,tr:0}));
 const S=(p,arr)=>arr.map((a,i)=>({id:p+'cd'+i,n:a[0],r:a[1],s:1,w:a[2]||60,rest:0,tr:0}));
 const DAYS={
 UA:{name:'Upper Body A',g:[['Warm-up',W],['Strength',[X('ua1','Barbell / DB bench press',3,'6–8',90),X('ua2','Lat pull-down',3,'8–10',90),X('ua3','Incline DB press',3,'8–12',90),X('ua4','Chest-supported row',3,'8–12',60),X('ua5','Dumbbell lateral raises',3,'12–15',60),X('ua6','Incline DB curl',2,'10–15',60),X('ua7','Rope triceps pushdown',2,'10–15',60)]],
@@ -177,10 +178,26 @@ AC:{name:'Cardio + Core',g:[['Warm-up',W],['Abs circuit',[X('ac1','Crunches',3,'
 AR:{name:'Active Recovery',g:[['Easy cardio',[C('ar1','Brisk walk (outside or treadmill)','30–45 min',45)]],['Light core',[X('ar2','Heel touches',2,'15/side',30,{w:45,kg:false}),X('ar3','Leg raises',2,'12',30,{w:45,kg:false}),X('ar4','Side plank',2,'30 s/side',30,{w:60,kg:false}),X('ar5','Russian twists',2,'15/side',30,{w:45,kg:false})]],
 ['Flat-foot exercises',[['Arch doming','10 reps'],['Toe spreading & lifting','10 reps'],['Towel scrunches','10 reps'],['Tree pose','45 s/side']].map((a,i)=>({id:'arf'+i,n:a[0],r:a[1],s:1,w:60,rest:0,tr:0}))],
 ['Pranayama',[['Yogic breathing','5–7 breaths'],['Diaphragmatic breathing','5–7 breaths'],['Bhramari','5 hums']].map((a,i)=>({id:'arp'+i,n:a[0],r:a[1],s:1,w:60,rest:0,tr:0}))]]},
+CB1:{name:'Chest + Back',g:[['Warm-up',W2],['Strength',[X('cb1a','Incline dumbbell press',3,'8–10',90),X('cb1b','Flat barbell press',2,'8–10',90),X('cb1c','Lat pull-down',3,'8–12',90),X('cb1d','Chest-supported row',3,'8–12',90),X('cb1e','Cable chest fly',2,'12–15',90),X('cb1f','Straight-arm pulldown',2,'12–15',90)]],
+['Core',[X('cb1g','Plank hold',1,'30–45 s',60,{w:45,kg:false})]],['Cardio finisher',[C('cb1h','Incline walk (incline 6 / speed 6)','20–25 min',25)]],
+['Cool-down stretch',S('cb1',[['Wall chest opener','30 s/side'],['Overhead triceps stretch','30 s/side'],['Cross-body shoulder stretch','30 s/side'],['Neck lateral stretch','20 s/side',40],['Box breathing','1–2 min',90]])]]},
+LG:{name:'Legs',g:[['Warm-up',W2],['Build-up sets',[X('lga','Squats',3,'8–10',90),X('lgb','Leg press',3,'10–12',90)]],['Strength',[X('lgc','Leg extension',2,'12–15',90),X('lgd','DB / Romanian deadlift',3,'8–10',90),X('lge','Seated leg curl',2,'10–12',90),X('lgf','Standing calf raises',3,'15',90)]],
+['Core',[X('lgg','Cable crunches',3,'12–15',45)]],['Cardio',[C('lgh','Cycling','15–25 min',25)]],
+['Cool-down stretch',S('lg',[['Standing hamstring stretch','30 s/side'],['Couch stretch','30 s/side'],['Glute stretch (lying figure 4)','30 s/side'],['Calf wall stretch','20 s/side',40],['Supine knee-to-chest pull','2 × 20 s',40]])]]},
+SA:{name:'Shoulders + Arms',g:[['Warm-up',W2],['Strength',[X('saa','Seated DB shoulder press',3,'8–10',90),X('sab','DB lateral raise',3,'12–15',90),X('sac','Reverse pec deck / face pull',3,'12–15',90),X('sad','EZ bar biceps curl',3,'8–12',90),X('sae','Incline DB curl',2,'10–12',90),X('saf','Overhead cable triceps extension',2,'12–15',90),X('sag','Rope triceps pushdown',3,'10–12',90)]],
+['Core',[X('sah','Alternate heel touches',3,'15/side',45,{w:45,kg:false})]],['Cardio finisher',[C('sai','Incline walk','20–25 min',25)]],
+['Cool-down stretch',S('sa',[['Cross-body shoulder stretch','30 s/arm'],['Overhead triceps stretch','30 s/arm'],['Chest wall stretch','30–45 s',45],['Biceps wall stretch','30 s',30],['Seated neck & trap stretch','30 s',30]])]]},
+CB2:{name:'Chest + Back',g:[['Warm-up',W2],['Strength',[X('cb2a','Flat DB press',3,'8–12',90),X('cb2b','Incline machine chest press',2,'10–12',90),X('cb2c','Neutral-grip lat pull-down',3,'10–12',90),X('cb2d','Seated cable row',3,'10–12',90),X('cb2e','Pec deck fly',2,'12–15',90),X('cb2f','Face pull',2,'12–15',90)]],
+['Core',[X('cb2g','Lying leg raises',3,'15–20',45,{kg:false})]],['Cardio',[C('cb2h','Stair master (moderate)','15–25 min',25)]],
+['Cool-down stretch',S('cb2',[['Cross-body shoulder stretch','30 s/arm'],['Overhead triceps stretch','30 s/arm'],['Standing toe reach','30–45 s',45],['Seated pigeon stretch','30 s',40],['Kneeling hip flexor stretch','30 s',40]])]]},
+AB:{name:'Abs + Mobility',g:[['Warm-up',W2],['Abs',[X('aba','Planks',3,'30–45 s',60,{w:45,kg:false}),X('abb','Lying leg raises',3,'10',60,{kg:false}),X('abc','Crunches',3,'20',60,{kg:false}),X('abd','Alternate heel touches',2,'15/side',60,{w:45,kg:false})]],
+['Mobility',[X('abe','Wall angel hold',2,'45 s',60,{w:45,kg:false}),X('abf','Cat-cow stretch',1,'10 reps',0,{kg:false}),X('abg','Forward fold hamstring stretch',1,'60 s',0,{w:60,kg:false}),X('abh',"Child's pose",1,'60 s',0,{w:60,kg:false}),X('abi','Deep breathing',1,'5 rounds',0,{w:60,kg:false})]]]},
 R:{name:'Rest Day',rest:true,g:[['Flat-foot exercises (optional)',[['Arch doming','10 reps'],['Toe spreading & lifting','10 reps'],['Towel scrunches','10 reps'],['Tree pose','45 s/side']].map((a,i)=>({id:'rf'+i,n:a[0],r:a[1],s:1,w:60,rest:0,tr:0}))],
 ['Pranayama (optional)',[['Yogic breathing','5–7 breaths'],['Diaphragmatic breathing','5–7 breaths'],['Bhramari','5 hums']].map((a,i)=>({id:'rp'+i,n:a[0],r:a[1],s:1,w:60,rest:0,tr:0}))]]}};
 const OLD=['UA','LA','R','UB','LB','R','R'];
 const CYCLE=['UA','LA','AC','UB','LB','AC','AR'];
+const NEW2='2026-12-09';
+const P2=['CB1','LG','SA','CB2','AB','AC','AR'];
 const vis=(x,d)=>!x.from||!d||iso(d)>=x.from;
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const KEY='shredcode-tracker-v1';
@@ -193,7 +210,7 @@ let st={start:'2026-11-23',time:'18:00',log:{},t:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.log)st=s}catch(e){}
 const today=parse(iso(new Date()));
 let sel=new Date(today),mon=new Date(today.getFullYear(),today.getMonth(),1);
-const dayInfo=d=>{const k=diff(d,parse(st.start));const i=((k%7)+7)%7;return{key:(iso(d)<NEW?OLD:CYCLE)[i],dayNo:i+1,week:Math.floor(k/7)+1,before:k<0}};
+const dayInfo=d=>{const k=diff(d,parse(st.start));const i=((k%7)+7)%7;return{key:(iso(d)<NEW?OLD:iso(d)<NEW2?CYCLE:P2)[i],dayNo:i+1,week:Math.floor(k/7)+1,before:k<0}};
 const items=(key,d)=>DAYS[key].g.flatMap(g=>g[1]).filter(x=>vis(x,d));
 const units=(key,d)=>items(key,d).reduce((a,x)=>a+x.s,0);
 const entry=d=>st.log[iso(d)]||{s:{},kg:{}};
@@ -237,7 +254,7 @@ function renderWeek(){
   const s=add(sel,-((sel.getDay()+6)%7));let h='';
   for(let i=0;i<7;i++){const d=add(s,i),inf=dayInfo(d),p=pctOf(d);
     const c=['wd',iso(d)===iso(sel)?'sel':'',iso(d)===iso(today)?'istoday':'',!DAYS[inf.key].rest&&p>=1?'done':'',!DAYS[inf.key].rest&&p>0&&p<1?'part':''].join(' ');
-    const lab=({UA:'Upper A',LA:'Lower A',UB:'Upper B',LB:'Lower B',AC:'Core',AR:'Active'})[inf.key]||'Rest';
+    const lab=({CB1:'Chest',LG:'Legs',SA:'Arms',CB2:'Chest',AB:'Abs',UA:'Upper A',LA:'Lower A',UB:'Upper B',LB:'Lower B',AC:'Core',AR:'Active'})[inf.key]||'Rest';
     h+=`<button class="${c}" data-d="${iso(d)}"><small>${DN[d.getDay()]}</small><span class="num">${d.getDate()}</span><i>${lab}</i></button>`}
   $('week').innerHTML=h;
 }
