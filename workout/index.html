@@ -137,7 +137,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
     <input type="date" id="start">
     <label for="stime">Workout start time</label>
     <input type="time" id="stime">
-    <p class="note">Phase 2 (from 9 Dec 2026), repeating every week: Mon Chest + Back · Tue Legs · Wed Shoulders + Arms · Thu Chest + Back · Fri Abs + Mobility · Sat Cardio + Core · Sun Active Recovery. Clock times and durations are estimates (about 40 s per set plus your rest times); cardio is counted at the top of its range.</p>
+    <p class="note">Phase 2 (from 9 Dec 2026), exactly as your PDF, repeating every week: Mon Chest + Back · Tue Legs · Wed Shoulders + Arms · Thu Chest + Back · Fri Rest, recovery &amp; mobility (optional abs) · Sat–Sun Rest. Clock times and durations are estimates (about 40 s per set plus your rest times); cardio is counted at the top of its range.</p>
   </details>
   <details>
     <summary>Backup &amp; restore</summary>
@@ -197,7 +197,7 @@ R:{name:'Rest Day',rest:true,g:[['Flat-foot exercises (optional)',[['Arch doming
 const OLD=['UA','LA','R','UB','LB','R','R'];
 const CYCLE=['UA','LA','AC','UB','LB','AC','AR'];
 const NEW2='2026-12-09';
-const P2=['CB1','LG','SA','CB2','AB','AC','AR'];
+const P2=['CB1','LG','SA','CB2','AB','R','R'];
 const vis=(x,d)=>!x.from||!d||iso(d)>=x.from;
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const KEY='shredcode-tracker-v1';
